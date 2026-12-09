@@ -17,11 +17,11 @@ Empecé en la mesa de ayuda N1, pasé a N2 con foco en networking y hoy estoy a 
 ## Qué hago
 
 - **Windows Server y Active Directory:** AD DS, DNS, DHCP, GPO, SMB y Hyper-V. OUs por área, grupos por rol y políticas de contraseña granulares (FGPP).
-- **Redes:** MikroTik y switch Huawei de capa 3 con VLANs, ruteo inter-VLAN, DHCP por VLAN y DHCP snooping.
+- **Redes:** MikroTik y switch Huawei de capa 3 con VLANs, ruteo inter-VLAN, DHCP por VLAN y DHCP snooping. Impresoras, telefonía y cámaras aisladas del resto de la red, y copia diaria automática de la configuración del switch por SFTP.
 - **VPN corporativa:** Headscale propio con clientes Tailscale, ACL por grupo y SSO con Google Workspace.
-- **Hardening:** auditoría en 16 etapas con rollback, Defender con reglas ASR y auditoría avanzada.
-- **Automatización:** consolas de PowerShell para administración remota, auditoría del servidor y respaldo con retención.
-- **Servicios autohospedados:** Docker Compose detrás de Caddy con TLS (Outline, Planka, AdGuard Home).
+- **Hardening:** auditoría en 16 etapas con rollback, Defender con reglas ASR en bloqueo, firma LDAP obligatoria y auditoría avanzada.
+- **Respaldo y automatización:** respaldo completo del servidor (estado del sistema, GPO, carpetas, SQL Server y contenedores) con retención y prueba de restauración; consolas de PowerShell para administración remota y auditoría.
+- **Servicios autohospedados:** Docker Compose detrás de Caddy con TLS (Outline, AdGuard Home).
 - **Seguridad electrónica:** CCTV y control de acceso Hikvision, Dahua y Suprema.
 
 ## Sistemas internos en producción
@@ -31,6 +31,7 @@ Los diseñé y llevé a producción dirigiendo el desarrollo con IA, con revisi�
 | Sistema | Qué resuelve | Stack |
 |---|---|---|
 | [**ITHub**](https://github.com/bsierra4262/ithub-portal) | Portal único con SSO: proveedor OpenID Connect propio, permisos por aplicación y cierre de sesión en todas las apps a la vez. | PHP 8.2 · MariaDB · OIDC |
+| [**Tareas**](https://github.com/bsierra4262/tareas-intellihelp) | Gestor de tableros propio que reemplazó a Planka: API compatible, ingreso con ITHub, avisos por correo y backup diario automático. | PHP 8.2 · MariaDB |
 | [**GLPI + ITHub**](https://github.com/bsierra4262/glpi-ithub) | Plugin propio para que el personal entre a la mesa de ayuda GLPI 12 con la sesión única. | PHP 8.2 |
 | [**CRM comercial**](https://github.com/bsierra4262/crm-intellihelp) | Reemplazó a Zoho CRM y Calendly: embudo de ventas, agenda con Google Meet y campañas de correo desde el servidor. | PHP · MariaDB |
 | [**Asset Vault**](https://github.com/bsierra4262/inventario) | Inventario de activos IT multiempresa, con historial de cambios e integración con Google Drive. | PHP · MySQL |
